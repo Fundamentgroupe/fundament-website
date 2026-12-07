@@ -10,7 +10,7 @@ Ausgeliefert über GitHub Pages (Branch `main`, Wurzelverzeichnis, eigene Domain
 
 ```
 index.html                  Startseite (Leistungen, Branchen, Förderrechner, Ablauf, Fragen, Kontakt,
-                            Impressum, Datenschutz). Enthält das Porträtfoto als data-URI.
+                            Impressum, Datenschutz). Das Porträtfoto liegt als `portrait.jpg` und `portrait-480.jpg` im Wurzelverzeichnis.
 forschungszulage/           Unterseite "Forschungszulage beantragen"
 foerdermittel/              Unterseite "Fördermittel im Überblick"
 forschungszulage-<branche>/ Branchenseiten (Maschinenbau, Chemie, Elektrotechnik, Medizintechnik,
@@ -28,7 +28,7 @@ robots.txt, sitemap.xml, llms.txt
 CNAME
 ```
 
-Kopfzeile und Fußzeile stehen in jeder HTML-Datei. Wer sie ändert, ändert alle Seiten (aktuell 21 HTML-Dateien,
+Kopfzeile und Fußzeile stehen in jeder HTML-Datei. Wer sie ändert, ändert alle Seiten (aktuell 22 HTML-Dateien,
 Suche mit `find . -name "*.html"`).
 Neue Seiten: Datei als `<ordner>/index.html` anlegen, in `sitemap.xml` eintragen und im Kopf
 `<link rel="stylesheet" href="/style.css">` einbinden. Alle Pfade zu Dateien beginnen mit `/`.

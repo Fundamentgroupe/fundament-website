@@ -443,3 +443,7 @@
 
   /* Kopfzeile bei mittleren Breiten: Platz für die längeren Navigationspunkte */
   @media (max-width:1230px) and (min-width:1021px){ .header-cta{display:none} .nav{gap:18px} .nav-links{gap:14px} .nav-links a{font-size:.82rem} }
+
+/* Sprachumschalter */
+.nav-links a.lang{border:1px solid rgba(243,241,236,.45); padding:2px 8px; font-size:.74rem; letter-spacing:.1em; border-radius:2px; align-self:center}
+.nav-links a.lang:hover{border-color:var(--brass)}

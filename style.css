@@ -447,3 +447,11 @@
 /* Sprachumschalter */
 .nav-links a.lang{border:1px solid rgba(243,241,236,.45); padding:2px 8px; font-size:.74rem; letter-spacing:.1em; border-radius:2px; align-self:center}
 .nav-links a.lang:hover{border-color:var(--brass)}
+
+  /* FRIST-BANNER: nach 01.01.2027 entfernen */
+  .frist-banner{background:var(--brass-soft); color:var(--night); border-bottom:1px solid var(--brass); font-size:.95rem}
+  .frist-banner .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; justify-content:center; padding:11px 24px; text-align:center}
+  .frist-banner strong{font-weight:600}
+  .frist-banner a{color:var(--brass-ink); font-weight:600; text-decoration:underline; text-underline-offset:3px}
+  .frist-banner span{display:inline-block}
+  .frist-banner .wrap{column-gap:22px}

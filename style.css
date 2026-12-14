@@ -455,3 +455,12 @@
   .frist-banner a{color:var(--brass-ink); font-weight:600; text-decoration:underline; text-underline-offset:3px}
   .frist-banner span{display:inline-block}
   .frist-banner .wrap{column-gap:22px}
+
+/* Vergleichstabellen in Artikeln */
+.prose table.cmp{width:100%; border-collapse:collapse; margin:1.4em 0; font-size:.88rem}
+@media (max-width:760px){.prose table.cmp{display:block; overflow-x:auto}}
+.prose table.cmp th,.prose table.cmp td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top}
+.prose table.cmp th{background:var(--brass-soft); color:var(--night); font-weight:600}
+.toc{margin:0 0 28px; padding:14px 18px; border:1px solid var(--line); background:var(--ivory-2); font-size:.95rem}
+.toc p{margin:0}
+.toc a{white-space:nowrap}

@@ -70,7 +70,17 @@
 
   /* Hero */
   .hero{background:var(--night); color:var(--ivory); padding:120px 0 0; position:relative; overflow:hidden}
-  .hero canvas{position:absolute; inset:0; width:100%; height:100%; opacity:.5; pointer-events:none}
+  .hero #grid-canvas{position:absolute; inset:0; width:100%; height:100%; opacity:.5; pointer-events:none}
+
+  /* 3D-Logo im Hero */
+  .logo3d{position:absolute; z-index:1; right:max(32px, calc((100% - var(--maxw)) / 2 + 32px)); top:40px;
+          width:clamp(300px,34vw,440px); aspect-ratio:1/1; pointer-events:none}
+  .logo3d svg,.logo3d canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .logo3d canvas{opacity:0; transition:opacity 1.2s ease}
+  .logo3d.is-ready canvas{opacity:1}
+  .logo3d.is-ready svg{opacity:0; transition:opacity 1.2s ease}
+  @media (max-width:1020px){ .logo3d{width:150px; right:20px; top:20px; opacity:.9} }
+  @media (max-width:560px){ .logo3d{display:none} }
   .hero .wrap{position:relative; z-index:2}
   .hero h1{max-width:15ch}
   .hero .lead{margin-top:30px; max-width:58ch; font-size:1.26rem; color:rgba(243,241,236,.86)}
@@ -268,7 +278,7 @@
   @media (prefers-reduced-motion:reduce){
     .js .reveal{opacity:1; transform:none; transition:none}
     html{scroll-behavior:auto}
-    .hero canvas{display:none}
+    .hero #grid-canvas{display:none}
   }
 
   @media (max-width:1020px){

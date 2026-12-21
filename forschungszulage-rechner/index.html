@@ -485,7 +485,7 @@
     document.getElementById('rSatzLabel').textContent = 'Forschungszulage ' + (isKmu ? '35 %' : '25 %') + ', laufendes Jahr';
     document.getElementById('rZulage').textContent = eur.format(zulage);
     document.getElementById('jahreOut').textContent = n + (n === 1 ? ' Jahr' : ' Jahre');
-    document.getElementById('rJahreLabel').textContent = 'Geschätzte Forschungszulage über ' + n + (n === 1 ? ' Antragsjahr' : ' Antragsjahre');
+    document.getElementById('rJahreLabel').textContent = 'Geschätzte Forschungszulage über ' + n + (n === 1 ? ' Antragsjahr' : ' Antragsjahre') + (n > 1 ? ' (laufendes Jahr mit 20 % Pauschale, frühere Jahre ohne)' : '');
     document.getElementById('rSumme').textContent = eur.format(summe);
   }
   function setSize(kmu){

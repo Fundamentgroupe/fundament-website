@@ -365,12 +365,12 @@
             <div class="field">
               <label for="pk">Annual personnel costs of staff working on development projects (pro rata)</label>
               <div class="val tnum" id="pkOut">€320,000</div>
-              <input type="range" id="pk" min="50000" max="3000000" step="10000" value="320000">
+              <input type="range" id="pk" min="0" max="10000000" step="10000" value="320000">
             </div>
             <div class="field">
               <label for="af">Of which outsourced (contract research, development service providers)</label>
               <div class="val tnum" id="afOut">€0</div>
-              <input type="range" id="af" min="0" max="1500000" step="10000" value="0">
+              <input type="range" id="af" min="0" max="5000000" step="10000" value="0">
             </div>
             <div class="field">
               <label for="jahre">Years claimed: current year plus retroactive years</label>
@@ -387,12 +387,12 @@
           </div>
           <div>
             <div class="out-row"><span>Own personnel costs</span><span class="tnum" id="rEigen">€320,000</span></div>
-            <div class="out-row"><span>Contract research, 70 % eligible</span><span class="tnum" id="rAuftrag">€0</span></div>
+            <div class="out-row"><span>Contract research, 70 % eligible (current year)</span><span class="tnum" id="rAuftrag">€0</span></div>
             <div class="out-row"><span>20 % overhead flat rate (current year)</span><span class="tnum" id="rGemein">€64,000</span></div>
             <div class="out-row"><span>Assessment base, current year</span><span class="tnum" id="rBasis">€384,000</span></div>
             <div class="out-row"><span id="rSatzLabel">Research allowance 35 %, current year</span><span class="tnum" id="rZulage">€134,400</span></div>
             <div class="out-row big"><span id="rJahreLabel">Estimated research allowance over 1 year claimed</span><b class="tnum" id="rSumme">€134,400</b></div>
-            <p class="out-note">Rough calculation under the rules applicable from 2026. The 20 % overhead flat rate applies only to projects started after 31 December 2025; it is therefore applied to the current year only, with further years calculated without the flat rate and with the same personnel costs. The actual amount depends on how projects are delimited and on your cost structure, and is determined in the free analysis, not here. No success is guaranteed.</p>
+            <p class="out-note">Rough calculation under the rules applicable from 2026. The 20 % overhead flat rate applies only to projects started after 31 December 2025; it is applied to the current year only and only to own personnel costs. The 35 % rate for SMEs and the 70 % for contract research apply only to expenses incurred after 27 March 2024, so 2024 and 2023 are calculated conservatively at 25 % and 60 %. The year 2022 is deliberately not included (the regular filing deadline is 31 December 2026 as we understand it). Without own salaries (founders without pay, sole traders) nothing can be entered here; we clarify that in a call. Requirements such as novelty, company size or being a company in difficulty are not checked by the calculator. The actual amount depends on how projects are delimited and on your cost structure, and is determined in the free analysis, not here. No guarantee of success is implied.</p>
           </div>
         </div>
         <div style="margin-top:34px">
@@ -619,7 +619,7 @@
               <textarea id="fText" name="text"></textarea>
             </div>
             <button class="btn btn-brass" type="submit" style="width:100%">Request a call</button>
-            <p class="form-hint">On sending, your email programme opens with a prepared message. Your entries are not stored on this page and not transmitted to third parties. We reply within one business day with two or three proposed times.</p>
+            <p class="form-hint">On sending, your email programme opens with a prepared message. Your entries are not stored on this page and not transmitted to third parties. We reply within one business day with two or three proposed times. The Förder-Check (eligibility check) is currently available in German only.</p>
             <p class="form-hint" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -773,14 +773,20 @@
     var pkv = +pk.value, afv = Math.min(+af.value, pkv);
     var eigen = pkv - afv;
     var auftrag = afv * 0.70;
-    var vor = eigen + auftrag;
-    var gemein = vor * 0.20;
-    var basis = Math.min(vor + gemein, 12000000);
-    var basisAlt = Math.min(vor, 12000000);
+    var gemein = eigen * 0.20;
+    var n = +jahre.value;
+    /* Jahr 1 (laufendes Jahr): 35 %/25 %, Auftrag 70 %, Pauschale, Deckel 12 Mio.
+       Jahr 2 (2025): 35 %/25 %, 70 %, ohne Pauschale, Deckel 10 Mio.
+       Jahre 3 und 4 (2024, 2023): vorsichtig 25 %, Auftrag 60 %, Deckel 4 Mio. (Satzaenderung gilt erst fuer Aufwendungen nach 27.03.2024) */
+    var basis = Math.min(eigen + auftrag + gemein, 12000000);
     var satz = isKmu ? 0.35 : 0.25;
     var zulage = basis * satz;
-    var n = +jahre.value;
-    var summe = zulage + (n - 1) * basisAlt * satz;
+    var summe = zulage;
+    for(var i = 1; i < n; i++){
+      var neuer = (i === 1);
+      var b = Math.min(eigen + afv * (neuer ? 0.70 : 0.60), neuer ? 10000000 : 4000000);
+      summe += b * (neuer ? satz : 0.25);
+    }
 
     document.getElementById('pkOut').textContent = eur.format(pkv);
     document.getElementById('afOut').textContent = eur.format(afv);
@@ -791,7 +797,7 @@
     document.getElementById('rSatzLabel').textContent = 'Research allowance ' + (isKmu ? '35 %' : '25 %') + ', current year';
     document.getElementById('rZulage').textContent = eur.format(zulage);
     document.getElementById('jahreOut').textContent = n + (n === 1 ? ' year' : ' years');
-    document.getElementById('rJahreLabel').textContent = 'Estimated research allowance over ' + n + (n === 1 ? ' year claimed' : ' years claimed');
+    document.getElementById('rJahreLabel').textContent = 'Estimated research allowance over ' + n + (n === 1 ? ' year claimed' : ' years claimed') + (n > 1 ? ' (2025 without flat rate, 2024 and 2023 conservatively at 25 % and 60 % contract share)' : '');
     document.getElementById('rSumme').textContent = eur.format(summe);
   }
   function setSize(kmu){
@@ -820,6 +826,10 @@
     var name = document.getElementById('fName').value.trim();
     var firma = document.getElementById('fFirma').value.trim();
     var mail = document.getElementById('fMail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){
+      status.textContent = 'Please enter a valid email address.';
+      return;
+    }
     if(!name || !firma || !mail){
       status.textContent = 'Please fill in name, company and email; we clarify the rest in the call.';
       return;
@@ -840,7 +850,7 @@
     var href = 'mailto:kontakt@fundamentgroup.de'
       + '?subject=' + encodeURIComponent('Request for initial call: ' + firma)
       + '&body=' + encodeURIComponent(body);
-    status.textContent = 'Your email programme opens with the prepared enquiry. Please send it.';
+    status.textContent = 'Your email programme opens with the prepared enquiry. Please send it. If nothing opens (for example with webmail), please write directly to kontakt@fundamentgroup.de or book the call with the button "Book a free initial call".';
     window.location.href = href;
   });
 })();

@@ -201,7 +201,7 @@
           "name": "Wie prüfe ich, ob mein Vorhaben überhaupt förderfähig ist?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mit dem kostenfreien Förder-Check beantworten Sie sieben kurze Fragen zu Neuheit, technischer Unsicherheit und systematischem Vorgehen. Danach können Sie direkt ein 15-Minuten-Gespräch buchen."
+            "text": "Mit dem kostenfreien Förder-Check beantworten Sie einige kurze Fragen zu Neuheit, technischer Unsicherheit und systematischem Vorgehen. Danach können Sie direkt ein 15-Minuten-Gespräch buchen."
           }
         }
       ]
@@ -257,12 +257,12 @@
             <div class="field">
               <label for="pk">Jährliche Personalkosten der Mitarbeitenden, die an Entwicklungsvorhaben arbeiten (anteilig)</label>
               <div class="val tnum" id="pkOut">320.000 €</div>
-              <input type="range" id="pk" min="50000" max="3000000" step="10000" value="320000">
+              <input type="range" id="pk" min="0" max="10000000" step="10000" value="320000">
             </div>
             <div class="field">
               <label for="af">Davon extern vergeben (Auftragsforschung, Entwicklungsdienstleister)</label>
               <div class="val tnum" id="afOut">0 €</div>
-              <input type="range" id="af" min="0" max="1500000" step="10000" value="0">
+              <input type="range" id="af" min="0" max="5000000" step="10000" value="0">
             </div>
             <div class="field">
               <label for="jahre">Antragsjahre: laufendes Jahr plus rückwirkend beantragbare</label>
@@ -279,16 +279,12 @@
           </div>
           <div>
             <div class="out-row"><span>Eigene Personalkosten</span><span class="tnum" id="rEigen">320.000 €</span></div>
-            <div class="out-row"><span>Auftragsforschung, 70 % ansetzbar</span><span class="tnum" id="rAuftrag">0 €</span></div>
+            <div class="out-row"><span>Auftragsforschung, 70 % ansetzbar (laufendes Jahr)</span><span class="tnum" id="rAuftrag">0 €</span></div>
             <div class="out-row"><span>Gemeinkostenpauschale 20 % (laufendes Jahr)</span><span class="tnum" id="rGemein">64.000 €</span></div>
             <div class="out-row"><span>Bemessungsgrundlage, laufendes Jahr</span><span class="tnum" id="rBasis">384.000 €</span></div>
             <div class="out-row"><span id="rSatzLabel">Forschungszulage 35 %, laufendes Jahr</span><span class="tnum" id="rZulage">134.400 €</span></div>
             <div class="out-row big"><span id="rJahreLabel">Geschätzte Forschungszulage über 1 Antragsjahr</span><b class="tnum" id="rSumme">134.400 €</b></div>
-            <p class="out-note">Überschlagsrechnung nach den ab 2026 geltenden Regeln. Die Gemeinkostenpauschale von 20 % gilt nur für
-              Vorhaben, die nach dem 31.12.2025 begonnen haben; sie ist deshalb nur für das laufende Jahr angesetzt, weitere
-              Antragsjahre ohne Pauschale und mit gleichen Personalkosten. Die tatsächliche Höhe hängt von der Abgrenzung der
-              Vorhaben und Ihrer Kostenstruktur ab und wird in der kostenfreien Analyse ermittelt, nicht hier.
-              Eine Erfolgsgarantie ist damit nicht verbunden.</p>
+            <p class="out-note">Überschlagsrechnung nach den ab 2026 geltenden Regeln. Die Gemeinkostenpauschale von 20 % gilt nur für Vorhaben, die nach dem 31.12.2025 begonnen haben; sie ist deshalb nur für das laufende Jahr und nur auf die eigenen Personalkosten angesetzt. Der Satz von 35 % für KMU und die 70 % bei Auftragsforschung gelten erst für Aufwendungen nach dem 27.03.2024. Für 2024 und 2023 rechnet der Rechner deshalb vorsichtig mit 25 % und 60 %; die tatsächlichen Beträge für 2024 hängen vom Zeitpunkt der Aufwendungen ab. Für 2022 endet die reguläre Antragsfrist nach unserem Stand am 31.12.2026 und es fehlt hier bewusst. Ohne eigene Gehälter (Gründer ohne Gehalt, Einzelunternehmer) lässt sich hier nichts ansetzen; das klären wir im Gespräch. Voraussetzungen wie Neuheit, Unternehmensgröße oder ein Unternehmen in Schwierigkeiten prüft der Rechner nicht. Die tatsächliche Höhe hängt von der Abgrenzung der Vorhaben und Ihrer Kostenstruktur ab und wird in der kostenfreien Analyse ermittelt, nicht hier. Eine Erfolgsgarantie ist damit nicht verbunden.</p>
           </div>
         </div>
         <div style="margin-top:34px">
@@ -299,9 +295,9 @@
         <h2>So wird gerechnet</h2>
         <ul>
           <li>Eigene Personalkosten der Mitarbeitenden, die an Entwicklungsvorhaben arbeiten, anteilig nach Arbeitszeit.</li>
-          <li>Auftragsforschung: 70 % des Entgelts sind ansetzbar.</li>
-          <li>Gemeinkostenpauschale von 20 %, aber nur für Vorhaben, die nach dem 31.12.2025 begonnen haben. Der Rechner setzt sie deshalb nur für das laufende Jahr an.</li>
-          <li>Bemessungsgrundlage höchstens 12 Mio. € je Wirtschaftsjahr, Fördersatz 25 %, für KMU 35 %.</li>
+          <li>Auftragsforschung: 70 % des Entgelts sind ansetzbar, für Aufträge nach dem 27.03.2024. Für frühere Jahre rechnet der Rechner mit 60 %.</li>
+          <li>Gemeinkostenpauschale von 20 %, aber nur für Vorhaben, die nach dem 31.12.2025 begonnen haben. Der Rechner setzt sie deshalb nur für das laufende Jahr an, und nur auf die eigenen Personalkosten.</li>
+          <li>Fördersatz 25 %, für KMU 35 % nur für Aufwendungen nach dem 27.03.2024; davor 25 %. Bemessungsgrundlage höchstens 12 Mio. € je Wirtschaftsjahr ab 2026, für frühere Jahre weniger (10 Mio. € ab 27.03.2024, davor 4 Mio. €).</li>
         </ul>
         <p>Wer nicht sicher ist, ob das eigene Vorhaben überhaupt förderfähig ist, beginnt mit dem <a href="/foerdercheck/">Förder-Check</a>. Die rechtlichen Grundlagen
           und der Ablauf stehen auf der Seite <a href="/forschungszulage/">Forschungszulage beantragen</a>.</p>
@@ -339,7 +335,7 @@
             <p>Die tatsächliche Höhe hängt von der Abgrenzung der Vorhaben, der Kostenstruktur und der Dokumentation ab. Außerdem entscheiden die Bescheinigungsstelle Forschungszulage und das Finanzamt über die Förderfähigkeit. Der Rechner ist deshalb eine Orientierung und keine Zusage.</p></div></details>
 
           <details class="reveal"><summary>Wie prüfe ich, ob mein Vorhaben überhaupt förderfähig ist?</summary><div class="answer">
-            <p>Mit dem kostenfreien Förder-Check beantworten Sie sieben kurze Fragen zu Neuheit, technischer Unsicherheit und systematischem Vorgehen. Danach können Sie direkt ein 15-Minuten-Gespräch buchen.</p></div></details>
+            <p>Mit dem kostenfreien Förder-Check beantworten Sie einige kurze Fragen zu Neuheit, technischer Unsicherheit und systematischem Vorgehen. Danach können Sie direkt ein 15-Minuten-Gespräch buchen.</p></div></details>
         </div>
       </div>
     </div>
@@ -467,14 +463,20 @@
     var pkv = +pk.value, afv = Math.min(+af.value, pkv);
     var eigen = pkv - afv;
     var auftrag = afv * 0.70;
-    var vor = eigen + auftrag;
-    var gemein = vor * 0.20;
-    var basis = Math.min(vor + gemein, 12000000);
-    var basisAlt = Math.min(vor, 12000000);
+    var gemein = eigen * 0.20;
+    var n = +jahre.value;
+    /* Jahr 1 (laufendes Jahr): 35 %/25 %, Auftrag 70 %, Pauschale, Deckel 12 Mio.
+       Jahr 2 (2025): 35 %/25 %, 70 %, ohne Pauschale, Deckel 10 Mio.
+       Jahre 3 und 4 (2024, 2023): vorsichtig 25 %, Auftrag 60 %, Deckel 4 Mio. (Satzaenderung gilt erst fuer Aufwendungen nach 27.03.2024) */
+    var basis = Math.min(eigen + auftrag + gemein, 12000000);
     var satz = isKmu ? 0.35 : 0.25;
     var zulage = basis * satz;
-    var n = +jahre.value;
-    var summe = zulage + (n - 1) * basisAlt * satz;
+    var summe = zulage;
+    for(var i = 1; i < n; i++){
+      var neuer = (i === 1);
+      var b = Math.min(eigen + afv * (neuer ? 0.70 : 0.60), neuer ? 10000000 : 4000000);
+      summe += b * (neuer ? satz : 0.25);
+    }
 
     document.getElementById('pkOut').textContent = eur.format(pkv);
     document.getElementById('afOut').textContent = eur.format(afv);
@@ -485,7 +487,7 @@
     document.getElementById('rSatzLabel').textContent = 'Forschungszulage ' + (isKmu ? '35 %' : '25 %') + ', laufendes Jahr';
     document.getElementById('rZulage').textContent = eur.format(zulage);
     document.getElementById('jahreOut').textContent = n + (n === 1 ? ' Jahr' : ' Jahre');
-    document.getElementById('rJahreLabel').textContent = 'Geschätzte Forschungszulage über ' + n + (n === 1 ? ' Antragsjahr' : ' Antragsjahre') + (n > 1 ? ' (laufendes Jahr mit 20 % Pauschale, frühere Jahre ohne)' : '');
+    document.getElementById('rJahreLabel').textContent = 'Geschätzte Forschungszulage über ' + n + (n === 1 ? ' Antragsjahr' : ' Antragsjahre') + (n > 1 ? ' (2025 ohne Pauschale, 2024 und 2023 vorsichtig mit 25 % und 60 % Auftragsanteil)' : '');
     document.getElementById('rSumme').textContent = eur.format(summe);
   }
   function setSize(kmu){

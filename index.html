@@ -1313,7 +1313,7 @@
   var box=document.getElementById('flow'); if(!box) return;
   var items=[].slice.call(box.querySelectorAll('li')), timer=null, i=0, manual=false;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(n){ items.forEach(function(li,k){ li.classList.toggle('on',k<=n); li.classList.toggle('done',k<n); li.classList.remove('focus'); }); if(items[n]) items[n].classList.add('focus'); }
+  function show(n){ items.forEach(function(li,k){ li.querySelector('.fl-dot').setAttribute('aria-current',k===n?'step':'false'); li.classList.toggle('on',k<=n); li.classList.toggle('done',k<n); li.classList.remove('focus'); }); if(items[n]) items[n].classList.add('focus'); }
   function stop(){ clearInterval(timer); timer=null; }
   function play(){ stop(); manual=false; i=0; show(0); if(reduce){ show(items.length-1); items[items.length-1].classList.remove('focus'); return; }
     timer=setInterval(function(){ i++; if(i>=items.length){ stop(); items[items.length-1].classList.remove('focus'); return; } show(i); },1500); }

@@ -486,7 +486,7 @@
 .flow li.done .fl-line::after{opacity:1}
 .fl-body{margin-top:18px; opacity:.45; transition:opacity .6s}
 .flow li.on .fl-body{opacity:1}
-.fl-tag{font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--brass-ink); margin:0 0 6px}
+.fl-tag{font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--brass-ink); margin:0 0 6px}
 .fl-time{font-family:"Instrument Serif",serif; font-size:1.7rem; line-height:1.1; color:var(--night); margin:0 0 6px}
 .fl-body h3{font-size:1.05rem; margin:0 0 6px}
 .fl-body p.fl-txt{font-size:.9rem; color:var(--muted); margin:0; line-height:1.5}
@@ -543,7 +543,7 @@
 .hw-vessel svg clipPath+g{}
 
 .hw-rows li{position:relative; overflow:hidden}
-.hw-rows li b small{color:var(--brass-lite); font-size:.72em; font-weight:500; margin-left:3px}
+.hw-rows li b small{color:var(--brass-lite); font-size:.78rem; font-weight:500; margin-left:3px}
 .hw-rows li.lit{color:#fff; text-shadow:0 0 14px rgba(199,164,97,.95); background:linear-gradient(90deg,rgba(180,145,79,.22),rgba(180,145,79,0))}
 .hw-rows li.lit i{box-shadow:0 0 10px 2px rgba(199,164,97,.9)}
 .hw-rows li::after{content:""; position:absolute; top:0; bottom:0; left:-30%; width:30%; background:linear-gradient(90deg,transparent,rgba(232,199,122,.55),transparent); opacity:0; pointer-events:none}
@@ -552,3 +552,6 @@
 .hw-s{fill:#F3F1EC; opacity:0; transition:opacity .5s}
 .hw-s.on{opacity:.92; animation:hwSeg 1.6s ease-out}
 @keyframes hwSeg{0%{fill:#FFF1C2; filter:drop-shadow(0 0 7px #E8C77A)}100%{fill:#F3F1EC; filter:none}}
+
+@media (max-width:1199px){ .logo3d{display:none} }
+.fl-replay{padding:12px 4px; min-height:40px}

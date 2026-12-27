@@ -76,7 +76,7 @@
 
   /* 3D-Logo im Hero */
   .logo3d{position:absolute; z-index:1; right:max(28px, calc((100% - var(--maxw)) / 2 + 28px)); top:26px;
-          width:clamp(96px,8vw,124px); aspect-ratio:1/1; pointer-events:none}
+          width:64px; aspect-ratio:1/1; pointer-events:none}
   .logo3d svg,.logo3d canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   .logo3d canvas{opacity:0; transition:opacity 1.2s ease}
   .logo3d.is-ready canvas{opacity:1}

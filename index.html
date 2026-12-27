@@ -346,9 +346,9 @@
           <div class="hw-left">
             <div class="hw-clock"><span id="hwT">0:00</span><small>Std. bis zum Start</small></div>
             <ul class="hw-rows">
-              <li data-m="15"><i></i><span>Förder-Check</span><b>15 Min</b></li>
-              <li data-m="20"><i></i><span>Vertrag unterschreiben</span><b>5 Min</b></li>
-              <li data-m="80"><i></i><span>Kick-off-Gespräch</span><b>1 Std</b></li>
+              <li data-m="15"><i></i><span>Förder-Check</span><b>15<small>Min</small></b></li>
+              <li data-m="20"><i></i><span>Vertrag unterschreiben</span><b>5<small>Min</small></b></li>
+              <li data-m="80"><i></i><span>Kick-off-Gespräch</span><b>1<small>Std</small></b></li>
             </ul>
           </div>
           <div class="hw-vessel" aria-hidden="true">
@@ -356,7 +356,7 @@
               <defs><clipPath id="hwClip"><rect x="22" y="12" width="76" height="126" rx="6"/></clipPath></defs>
               <g clip-path="url(#hwClip)">
                 <rect class="hw-wir" x="22" y="12" width="76" height="108"/>
-                <rect class="hw-sie" x="22" y="120" width="76" height="18"/>
+                <rect class="hw-s" x="22" y="132.4" width="76" height="5.2"/><rect class="hw-s" x="22" y="126.4" width="76" height="5.2"/><rect class="hw-s" x="22" y="120.4" width="76" height="5.2"/>
               </g>
               <rect x="22" y="12" width="76" height="126" rx="6" fill="none" stroke="#B4914F" stroke-width="1.5"/>
               <path d="M14 12h92" stroke="#B4914F" stroke-width="2"/>
@@ -1325,20 +1325,28 @@
 <script>
 (function(){
   var hw=document.getElementById('hw'); if(!hw) return;
-  var T=document.getElementById('hwT'), rows=[].slice.call(hw.querySelectorAll('.hw-rows li')), timers=[];
+  var T=document.getElementById('hwT'), rows=[].slice.call(hw.querySelectorAll('.hw-rows li')), segs=[].slice.call(hw.querySelectorAll('.hw-s')), timers=[];
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fmt(m){ return Math.floor(m/60)+':'+('0'+Math.round(m%60)).slice(-2); }
   function count(from,to,ms){ var t0=null; function st(t){ if(t0===null)t0=t; var p=Math.min(1,(t-t0)/ms); T.textContent=fmt(from+(to-from)*p); if(p<1) requestAnimationFrame(st); } requestAnimationFrame(st); }
-  function reset(){ timers.forEach(clearTimeout); timers=[]; hw.classList.remove('go','done'); rows.forEach(function(r){r.classList.remove('on');}); T.textContent='0:00'; }
+  function reset(){ timers.forEach(clearTimeout); timers=[]; hw.classList.remove('go','done'); rows.forEach(function(r){r.classList.remove('on','lit','sweep');}); segs.forEach(function(s){s.classList.remove('on');}); T.textContent='0:00'; }
   function later(f,ms){ timers.push(setTimeout(f,ms)); }
-  function play(){ reset(); if(reduce){ rows.forEach(function(r){r.classList.add('on');}); T.textContent='1:20'; hw.classList.add('go','done'); return; }
-    var prev=0; rows.forEach(function(r,k){ var m=+r.getAttribute('data-m'); later(function(){ r.classList.add('on'); count(prev,m,1800); prev=m; }, 800+k*2800); });
-    later(function(){ hw.classList.add('go'); }, 800+3*2800);
-    later(function(){ hw.classList.add('done'); }, 800+3*2800+8200); }
+  function play(){ reset();
+    if(reduce){ rows.forEach(function(r){r.classList.add('on');}); segs.forEach(function(s){s.classList.add('on');}); T.textContent='1:20'; hw.classList.add('go','done'); return; }
+    var P=4200, prev=0;
+    rows.forEach(function(r,k){ var m=+r.getAttribute('data-m'), t=700+k*P;
+      later(function(){ r.classList.add('on','lit'); count(prev,m,1600); prev=m; }, t);
+      later(function(){ r.classList.add('sweep'); }, t+1400);
+      later(function(){ segs[k].classList.add('on'); }, t+2300);
+      later(function(){ r.classList.remove('lit','sweep'); }, t+3200); });
+    var tg=700+3*P;
+    later(function(){ hw.classList.add('go'); }, tg);
+    later(function(){ hw.classList.add('done'); }, tg+8200); }
   var rp=document.getElementById('hwReplay'); if(rp) rp.addEventListener('click',play);
   play();
 })();
 </script>
+
 <script src="/logo3d.js" defer></script>
 </body>
 </html>

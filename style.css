@@ -75,7 +75,7 @@
   .hero::before{content:""; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg,transparent,rgba(180,145,79,.55),transparent)}
 
   /* 3D-Logo im Hero */
-  .logo3d{position:absolute; z-index:1; right:max(28px, calc((100% - var(--maxw)) / 2 + 28px)); top:26px;
+  .logo3d{position:absolute; z-index:1; right:max(32px, calc((100% - var(--maxw)) / 2)); top:72px;
           width:64px; aspect-ratio:1/1; pointer-events:none}
   .logo3d svg,.logo3d canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   .logo3d canvas{opacity:0; transition:opacity 1.2s ease}
@@ -516,7 +516,7 @@
 .hw-clock span{display:block; font-family:"Instrument Serif",serif; font-size:3.4rem; line-height:1; color:var(--ivory); font-variant-numeric:tabular-nums}
 .hw-clock small{display:block; font-size:.78rem; color:rgba(243,241,236,.7); margin-top:4px}
 .hw-rows{list-style:none; padding:0; margin:14px 0 0}
-.hw-rows li{display:flex; align-items:center; gap:10px; font-size:.88rem; padding:7px 0; border-top:1px solid rgba(243,241,236,.14); color:rgba(243,241,236,.5); transition:color .5s}
+.hw-rows li{display:flex; align-items:center; gap:10px; font-size:.88rem; padding:7px 0; border-top:1px solid rgba(243,241,236,.14); color:rgba(243,241,236,.64); transition:color .5s}
 .hw-rows li i{width:8px; height:8px; border:1px solid var(--brass); transform:rotate(45deg); flex:none; transition:background .5s}
 .hw-rows li span{flex:1}
 .hw-rows li b{font-weight:600}
@@ -534,11 +534,13 @@
 .hw-track{height:3px; background:rgba(243,241,236,.18); position:relative}
 .hw-track i{position:absolute; inset:0; background:var(--brass); transform:scaleX(0); transform-origin:left; transition:transform 8s linear}
 .hw.go .hw-track i{transform:scaleX(1)}
-.hw-ticks{display:grid; grid-template-columns:auto auto auto 1fr; gap:10px; font-size:.7rem; color:rgba(243,241,236,.6); margin-top:7px}
+.hw-ticks{display:grid; grid-template-columns:auto auto auto 1fr; gap:10px; font-size:.76rem; color:rgba(243,241,236,.78); margin-top:8px}
 .hw-ticks span:last-child{text-align:right; color:rgba(243,241,236,.5); transition:color .6s}
 .hw.done .hw-ticks span:last-child{color:var(--brass-lite)}
 .hw-note{font-size:.7rem; color:rgba(243,241,236,.5); margin:14px 0 0; line-height:1.45}
-.hw .fl-replay{color:var(--brass-lite); font-size:.7rem}
+.hw .fl-replay{color:var(--brass-lite); font-size:.78rem; letter-spacing:.03em}
+.hw-vessel svg path,.hw-vessel svg rect[fill=none]{stroke-width:1.1}
+.hw-vessel svg clipPath+g{}
 
 .hw-rows li{position:relative; overflow:hidden}
 .hw-rows li b small{color:var(--brass-lite); font-size:.72em; font-weight:500; margin-left:3px}

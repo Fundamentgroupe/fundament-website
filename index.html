@@ -340,6 +340,37 @@
         <a class="btn btn-outline" href="/foerdercheck/">Förder-Check starten</a>
       </div>
       <p class="call-line reveal">Lieber direkt sprechen? <a href="tel:+491702216826">+49 170 2216826</a> · <a href="#rechner">Förderhöhe berechnen</a></p>
+      <aside class="hw" id="hw" aria-label="Ihr Zeitaufwand bis zum Start und Ablauf bis zum Bescheid">
+        <p class="hw-lab">Das brauchen wir von Ihnen</p>
+        <div class="hw-top">
+          <div class="hw-left">
+            <div class="hw-clock"><span id="hwT">0:00</span><small>Std. bis zum Start</small></div>
+            <ul class="hw-rows">
+              <li data-m="15"><i></i><span>Förder-Check</span><b>15 Min</b></li>
+              <li data-m="20"><i></i><span>Vertrag unterschreiben</span><b>5 Min</b></li>
+              <li data-m="80"><i></i><span>Kick-off-Gespräch</span><b>1 Std</b></li>
+            </ul>
+          </div>
+          <div class="hw-vessel" aria-hidden="true">
+            <svg viewBox="0 0 120 150" focusable="false">
+              <defs><clipPath id="hwClip"><rect x="22" y="12" width="76" height="126" rx="6"/></clipPath></defs>
+              <g clip-path="url(#hwClip)">
+                <rect class="hw-wir" x="22" y="12" width="76" height="108"/>
+                <rect class="hw-sie" x="22" y="120" width="76" height="18"/>
+              </g>
+              <rect x="22" y="12" width="76" height="126" rx="6" fill="none" stroke="#B4914F" stroke-width="1.5"/>
+              <path d="M14 12h92" stroke="#B4914F" stroke-width="2"/>
+              <text x="60" y="84" text-anchor="middle" class="hw-eur">€</text>
+            </svg>
+          </div>
+        </div>
+        <div class="hw-leg"><span><i class="k-sie"></i>Ihr Anteil: wenige Stunden</span><span><i class="k-wir"></i>Unser Anteil: der Rest</span></div>
+        <div class="hw-months">
+          <div class="hw-track"><i id="hwBar"></i></div>
+          <div class="hw-ticks"><span>Start</span><span>Monat 1</span><span>Monat 2</span><span id="hwEnd">Bescheid in der Regel nach ca. 3 Monaten</span></div>
+        </div>
+        <p class="hw-note">Beispiel Forschungszulage, symbolische Darstellung. Eine Zusage für Ergebnis oder Zeitpunkt ist das nicht. <button type="button" class="fl-replay" id="hwReplay">Noch einmal</button></p>
+      </aside>
       <div class="hero-foot">
         <div class="reveal"><b>Forschungszulage</b>Steuerliche Förderung für Forschung und Entwicklung, rückwirkend beantragbar</div>
         <div class="reveal"><b>Bundes-, Landes- und EU-Förderung</b>Projektförderung für Innovation, Digitalisierung und Investitionen</div>
@@ -1289,6 +1320,23 @@
   var rp=document.getElementById('flReplay'); if(rp) rp.addEventListener('click',play);
   if(!window.IntersectionObserver||reduce){ play(); return; }
   var started=false; new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting&&!started){ started=true; play(); o.disconnect(); } }); },{threshold:.35}).observe(box);
+})();
+</script>
+<script>
+(function(){
+  var hw=document.getElementById('hw'); if(!hw) return;
+  var T=document.getElementById('hwT'), rows=[].slice.call(hw.querySelectorAll('.hw-rows li')), timers=[];
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(m){ return Math.floor(m/60)+':'+('0'+Math.round(m%60)).slice(-2); }
+  function count(from,to,ms){ var t0=null; function st(t){ if(t0===null)t0=t; var p=Math.min(1,(t-t0)/ms); T.textContent=fmt(from+(to-from)*p); if(p<1) requestAnimationFrame(st); } requestAnimationFrame(st); }
+  function reset(){ timers.forEach(clearTimeout); timers=[]; hw.classList.remove('go','done'); rows.forEach(function(r){r.classList.remove('on');}); T.textContent='0:00'; }
+  function later(f,ms){ timers.push(setTimeout(f,ms)); }
+  function play(){ reset(); if(reduce){ rows.forEach(function(r){r.classList.add('on');}); T.textContent='1:20'; hw.classList.add('go','done'); return; }
+    var prev=0; rows.forEach(function(r,k){ var m=+r.getAttribute('data-m'); later(function(){ r.classList.add('on'); count(prev,m,900); prev=m; }, 500+k*1300); });
+    later(function(){ hw.classList.add('go'); }, 500+3*1300);
+    later(function(){ hw.classList.add('done'); }, 500+3*1300+4200); }
+  var rp=document.getElementById('hwReplay'); if(rp) rp.addEventListener('click',play);
+  play();
 })();
 </script>
 <script src="/logo3d.js" defer></script>

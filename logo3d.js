@@ -5,7 +5,7 @@
   'use strict';
 
   var BRASS = [0.706, 0.569, 0.310];            // #B4914F
-  var SPIN = 0.30;                               // rad/s Eigenrotation (~21 s je Umdrehung)
+  var SPIN = 0.16;                               // rad/s Eigenrotation (~21 s je Umdrehung)
   var PITCH = 0.36;                              // feste Neigung von oben (rad)
   var DPR_MAX = 2;
 

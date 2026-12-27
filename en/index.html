@@ -196,7 +196,6 @@
 <main id="top">
 
   <section class="hero">
-    <canvas id="grid-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
       <p class="label reveal">Fundament GmbH · Grant consulting in Germany</p>
       <h1 class="reveal">Public funding in Germany for companies, start-ups and mid-sized businesses.</h1>
@@ -718,7 +717,7 @@
       entries.forEach(function(entry){
         if(entry.isIntersecting){
           var el = entry.target;
-          setTimeout(function(){ el.classList.add('in'); }, Math.min(parseInt(el.dataset.i||0,10)*70, 280));
+          el.classList.add('in');
           io.unobserve(el);
         }
       });

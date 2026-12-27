@@ -75,13 +75,13 @@
   .hero::before{content:""; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg,transparent,rgba(180,145,79,.55),transparent)}
 
   /* 3D-Logo im Hero */
-  .logo3d{position:absolute; z-index:1; right:max(32px, calc((100% - var(--maxw)) / 2 + 32px)); top:40px;
-          width:clamp(280px,32vw,430px); aspect-ratio:1/1; pointer-events:none}
+  .logo3d{position:absolute; z-index:1; right:max(28px, calc((100% - var(--maxw)) / 2 + 28px)); top:26px;
+          width:clamp(96px,8vw,124px); aspect-ratio:1/1; pointer-events:none}
   .logo3d svg,.logo3d canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   .logo3d canvas{opacity:0; transition:opacity 1.2s ease}
   .logo3d.is-ready canvas{opacity:1}
   .logo3d.is-ready svg{opacity:0; transition:opacity 1.2s ease}
-  @media (max-width:1020px){ .logo3d{width:150px; right:20px; top:20px; opacity:.9} }
+  @media (max-width:1020px){ .logo3d{width:84px; right:16px; top:14px; opacity:.9} }
   @media (max-width:560px){ .logo3d{display:none} }
   .hero .wrap{position:relative; z-index:2}
   .hero h1{max-width:15ch}
@@ -472,3 +472,38 @@
 .toc p{margin:0}
 .toc a{white-space:nowrap}
 @media (max-width:1020px){ .nav-links.open a{padding:11px 0} }
+
+/* Ablauf-Grafik "So wenig Aufwand" */
+.flow{margin-top:56px}
+.flow ol{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(6,1fr)}
+.flow li{position:relative; padding-right:18px}
+.fl-dot{display:flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--ivory); color:var(--muted); font-family:"Instrument Serif",serif; font-size:1.25rem; cursor:pointer; transition:background .5s, color .5s, border-color .5s; padding:0; position:relative; z-index:2}
+.fl-line{position:absolute; left:56px; right:6px; top:22px; height:2px; background:var(--line); z-index:1}
+.fl-line i{position:absolute; inset:0; background:var(--brass); transform:scaleX(0); transform-origin:left; transition:transform .9s ease}
+.fl-line::after{content:""; position:absolute; right:-2px; top:-4px; border-left:7px solid var(--brass); border-top:5px solid transparent; border-bottom:5px solid transparent; opacity:0; transition:opacity .3s .8s}
+.flow li.on .fl-dot{background:var(--night); color:var(--brass-lite); border-color:var(--night)}
+.flow li.done .fl-line i{transform:scaleX(1)}
+.flow li.done .fl-line::after{opacity:1}
+.fl-body{margin-top:18px; opacity:.45; transition:opacity .6s}
+.flow li.on .fl-body{opacity:1}
+.fl-tag{font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--brass-ink); margin:0 0 6px}
+.fl-time{font-family:"Instrument Serif",serif; font-size:1.7rem; line-height:1.1; color:var(--night); margin:0 0 6px}
+.fl-body h3{font-size:1.05rem; margin:0 0 6px}
+.fl-body p.fl-txt{font-size:.9rem; color:var(--muted); margin:0; line-height:1.5}
+.flow li.focus .fl-dot{box-shadow:0 0 0 4px var(--brass-soft)}
+.fl-sum{margin-top:44px; padding:18px 0; border-top:1px solid var(--brass); border-bottom:1px solid var(--brass); display:flex; flex-wrap:wrap; gap:14px 40px; align-items:baseline; justify-content:space-between}
+.fl-sum b{font-family:"Instrument Serif",serif; font-weight:400; font-size:1.5rem; color:var(--night)}
+.fl-sum span{color:var(--muted); font-size:.95rem}
+.fl-replay{background:none; border:0; color:var(--brass-ink); text-decoration:underline; cursor:pointer; font:inherit; font-size:.88rem; padding:0}
+@media (max-width:900px){
+  .flow ol{grid-template-columns:1fr}
+  .flow li{padding:0 0 30px 66px; min-height:46px}
+  .fl-dot{position:absolute; left:0; top:0}
+  .fl-line{left:22px; right:auto; width:2px; top:52px; bottom:6px; height:auto}
+  .fl-line i{transform:scaleY(0); transform-origin:top}
+  .flow li.done .fl-line i{transform:scaleY(1)}
+  .fl-line::after{right:auto; left:-4px; top:auto; bottom:-6px; border-left:5px solid transparent; border-right:5px solid transparent; border-top:7px solid var(--brass); border-bottom:0}
+  .fl-body{margin-top:0}
+  .flow li:last-child{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){ .fl-line i,.fl-dot,.fl-body{transition:none} }

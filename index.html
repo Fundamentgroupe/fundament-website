@@ -357,6 +357,40 @@
     </div>
   </div>
 
+  <!-- AUFWAND-GRAFIK -->
+  <section class="band-light" id="aufwand">
+    <div class="wrap">
+      <div class="head-split">
+        <div>
+          <p class="label reveal">Ihr Aufwand</p>
+          <h2 class="reveal">Eine Stunde bis zum Start. Den Rest erledigen wir.</h2>
+        </div>
+        <p class="lead reveal">Vom ersten Check bis zur Unterschrift und zum Kick-off brauchen Sie etwa eine Stunde und zwanzig Minuten. Klicken Sie auf einen Schritt oder lassen Sie die Grafik laufen.</p>
+      </div>
+      <div class="flow" id="flow">
+        <ol>
+          <li><span class="fl-line"><i></i></span><button class="fl-dot" type="button" aria-label="Schritt 1 anzeigen">1</button>
+            <div class="fl-body"><p class="fl-tag">Ihr Aufwand</p><p class="fl-time">15 Minuten</p><h3>Förder-Check</h3><p class="fl-txt">Online, wenige Fragen. Sie sehen, ob sich ein Antrag voraussichtlich lohnt.</p></div></li>
+          <li><span class="fl-line"><i></i></span><button class="fl-dot" type="button" aria-label="Schritt 2 anzeigen">2</button>
+            <div class="fl-body"><p class="fl-tag">Ihr Aufwand</p><p class="fl-time">5 Minuten</p><h3>Vertrag unterschreiben</h3><p class="fl-txt">Digital und ohne Vorkasse. Das Honorar richtet sich nach dem Erfolg.</p></div></li>
+          <li><span class="fl-line"><i></i></span><button class="fl-dot" type="button" aria-label="Schritt 3 anzeigen">3</button>
+            <div class="fl-body"><p class="fl-tag">Ihr Aufwand</p><p class="fl-time">1 Stunde</p><h3>Kick-off</h3><p class="fl-txt">Wir sprechen mit Ihnen und Ihren Entwicklern. Danach übernehmen wir.</p></div></li>
+          <li><span class="fl-line"><i></i></span><button class="fl-dot" type="button" aria-label="Schritt 4 anzeigen">4</button>
+            <div class="fl-body"><p class="fl-tag">Unsere Arbeit</p><p class="fl-time">2 bis 4 Wochen</p><h3>Wir erstellen den Antrag</h3><p class="fl-txt">Beschreibungen, Nachweise, Berechnung. Sie prüfen und geben frei.</p></div></li>
+          <li><span class="fl-line"><i></i></span><button class="fl-dot" type="button" aria-label="Schritt 5 anzeigen">5</button>
+            <div class="fl-body"><p class="fl-tag">Ergebnis</p><p class="fl-time">Bescheid</p><h3>Die Förderung kommt</h3><p class="fl-txt">Bei bewilligter Förderung zahlt die zuständige Stelle an Sie. Die Bearbeitungszeit liegt bei der Behörde.</p></div></li>
+          <li><button class="fl-dot" type="button" aria-label="Schritt 6 anzeigen">6</button>
+            <div class="fl-body"><p class="fl-tag">Erst dann</p><p class="fl-time">Unser Honorar</p><h3>Zahlung an Fundament</h3><p class="fl-txt">Erst nach Bewilligung wird unser Honorar fällig, nicht vorher.</p></div></li>
+        </ol>
+      </div>
+      <div class="fl-sum reveal">
+        <b>Etwa 1 Stunde 20 Minuten bis zum Start</b>
+        <span>Der Aufwand über das ganze Antragsjahr liegt erfahrungsgemäß bei fünf bis acht Stunden. Ein Ergebnis kann niemand zusagen. <button class="fl-replay" type="button" id="flReplay">Noch einmal abspielen</button></span>
+      </div>
+      <div style="margin-top:36px" class="reveal"><a class="btn btn-brass" href="/foerdercheck/">Förder-Check starten</a></div>
+    </div>
+  </section>
+
   <!-- FÖRDERTHEMEN -->
   <section class="band-light" id="foerderthemen">
     <div class="wrap">
@@ -1240,6 +1274,21 @@
     status.textContent = 'Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Anfrage. Bitte noch absenden. Falls sich nichts öffnet (zum Beispiel bei Webmail), schreiben Sie bitte direkt an kontakt@fundamentgroup.de oder buchen Sie den Termin über den Button "Kostenloses Erstgespräch".';
     window.location.href = href;
   });
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('flow'); if(!box) return;
+  var items=[].slice.call(box.querySelectorAll('li')), timer=null, i=0, manual=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){ items.forEach(function(li,k){ li.classList.toggle('on',k<=n); li.classList.toggle('done',k<n); li.classList.remove('focus'); }); if(items[n]) items[n].classList.add('focus'); }
+  function stop(){ clearInterval(timer); timer=null; }
+  function play(){ stop(); manual=false; i=0; show(0); if(reduce){ show(items.length-1); items[items.length-1].classList.remove('focus'); return; }
+    timer=setInterval(function(){ i++; if(i>=items.length){ stop(); items[items.length-1].classList.remove('focus'); return; } show(i); },1500); }
+  items.forEach(function(li,k){ li.querySelector('.fl-dot').addEventListener('click',function(){ stop(); manual=true; show(k); }); });
+  var rp=document.getElementById('flReplay'); if(rp) rp.addEventListener('click',play);
+  if(!window.IntersectionObserver||reduce){ play(); return; }
+  var started=false; new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting&&!started){ started=true; play(); o.disconnect(); } }); },{threshold:.35}).observe(box);
 })();
 </script>
 <script src="/logo3d.js" defer></script>

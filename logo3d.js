@@ -59,9 +59,9 @@
     'vec3 env(vec3 r){' +
     ' float h=r.y*.5+.5;' +
     ' vec3 c=mix(vec3(.04,.06,.045),vec3(.62,.54,.40),smoothstep(.25,1.,h));' +
-    ' c+=vec3(1.,.96,.88)*pow(max(dot(r,normalize(vec3(-.55,.75,.55))),0.),14.)*1.7;' +
+    ' c+=vec3(1.,.96,.88)*pow(max(dot(r,normalize(vec3(-.55,.75,.55))),0.),14.)*1.0;' +
     ' c+=vec3(.75,.9,.85)*pow(max(dot(r,normalize(vec3(.95,.15,-.35))),0.),9.)*.8;' +
-    ' c+=vec3(1.,.9,.7)*pow(max(dot(r,normalize(vec3(.1,.35,.95))),0.),40.)*.9;' +
+    ' c+=vec3(1.,.9,.7)*pow(max(dot(r,normalize(vec3(.1,.35,.95))),0.),40.)*.45;' +
     ' c+=vec3(.5,.45,.35)*exp(-pow((r.y+.08)*5.,2.))*.35;' +
     ' c+=vec3(.9,.8,.6)*pow(max(dot(r,vec3(0.,-1.,0.)),0.),3.)*.12;' +
     ' return c;}' +

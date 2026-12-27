@@ -291,7 +291,7 @@
           Ausführlich erklärt das die Seite <a href="/forschungszulage/">Forschungszulage beantragen</a>; für Softwareprojekte gibt es den Beitrag
           <a href="/wissen/forschungszulage-software/">Forschungszulage für Software-Unternehmen</a>. Einen Überblick über alle Förderwege gibt die Seite
           <a href="/foerdermittelberatung/">Fördermittelberatung</a>.</p>
-        <p class="stand">Stand der Angaben: 5. November 2026. Quellen: Forschungszulagengesetz (FZulG), Bescheinigungsstelle Forschungszulage (BSFZ). Diese Seite ersetzt keine Rechts- oder Steuerberatung.</p>
+        <p class="stand">Stand der Angaben: 27. Dezember 2026. Quellen: Forschungszulagengesetz (FZulG), Bescheinigungsstelle Forschungszulage (BSFZ). Diese Seite ersetzt keine Rechts- oder Steuerberatung.</p>
       </div>
     </div>
   </section>
@@ -559,7 +559,7 @@
     var pts = 0;
     if(rd){ pts = (opt(byId("unsicherheit"),A.unsicherheit)||{s:0}).s + (opt(byId("system"),A.system)||{s:0}).s + (opt(byId("neuheit"),A.neuheit)||{s:0}).s; }
     var blocked = rd && (A.schwierig==="ja" || A.verbund==="ja" || A.rolle==="auftragnehmer");
-    var amountOk = rd && !blocked && A.schwierig==="nein" && (A.verbund===undefined || A.verbund==="nein") && A.rolle==="eigen" && A.sitz!=="ausland" && A.phase!=="alt";
+    var amountOk = rd && !blocked && A.schwierig==="nein" && (A.verbund===undefined || A.verbund==="nein") && A.rolle==="eigen" && A.sitz!=="ausland" && A.phase!=="alt" && A.groesse!=="gruendung";
     var level, title, text;
     if(v==="invest"){
       level = "maybe"; title = "Einordnung im Gespräch: Zuschüsse und Förderdarlehen prüfen";

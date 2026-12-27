@@ -1332,9 +1332,9 @@
   function reset(){ timers.forEach(clearTimeout); timers=[]; hw.classList.remove('go','done'); rows.forEach(function(r){r.classList.remove('on');}); T.textContent='0:00'; }
   function later(f,ms){ timers.push(setTimeout(f,ms)); }
   function play(){ reset(); if(reduce){ rows.forEach(function(r){r.classList.add('on');}); T.textContent='1:20'; hw.classList.add('go','done'); return; }
-    var prev=0; rows.forEach(function(r,k){ var m=+r.getAttribute('data-m'); later(function(){ r.classList.add('on'); count(prev,m,900); prev=m; }, 500+k*1300); });
-    later(function(){ hw.classList.add('go'); }, 500+3*1300);
-    later(function(){ hw.classList.add('done'); }, 500+3*1300+4200); }
+    var prev=0; rows.forEach(function(r,k){ var m=+r.getAttribute('data-m'); later(function(){ r.classList.add('on'); count(prev,m,1800); prev=m; }, 800+k*2800); });
+    later(function(){ hw.classList.add('go'); }, 800+3*2800);
+    later(function(){ hw.classList.add('done'); }, 800+3*2800+8200); }
   var rp=document.getElementById('hwReplay'); if(rp) rp.addEventListener('click',play);
   play();
 })();

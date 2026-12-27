@@ -524,18 +524,18 @@
 .hw-rows li.on i{background:var(--brass)}
 .hw-vessel svg{width:100%; height:auto; display:block}
 .hw-sie{fill:#F3F1EC; opacity:.9}
-.hw-wir{fill:#B4914F; transform-box:fill-box; transform-origin:bottom; transform:scaleY(0); transition:transform 4s cubic-bezier(.3,.1,.3,1)}
-.hw-sie{transform-box:fill-box; transform-origin:bottom; transform:scaleY(0); transition:transform 1.2s ease}
+.hw-wir{fill:#B4914F; transform-box:fill-box; transform-origin:bottom; transform:scaleY(0); transition:transform 8s cubic-bezier(.3,.1,.3,1)}
+.hw-sie{transform-box:fill-box; transform-origin:bottom; transform:scaleY(0); transition:transform 2.4s ease}
 .hw.on-sie .hw-sie,.hw:has(.hw-rows li:nth-child(3).on) .hw-sie{transform:scaleY(1)}
 .hw.go .hw-wir{transform:scaleY(1)}
-.hw-eur{font-family:"Instrument Serif",serif; font-size:34px; fill:#183229; opacity:0; transition:opacity .8s 3.2s}
+.hw-eur{font-family:"Instrument Serif",serif; font-size:34px; fill:#183229; opacity:0; transition:opacity 1.2s 6.5s}
 .hw.go .hw-eur{opacity:.85}
 .hw-leg{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.76rem; color:rgba(243,241,236,.75); margin-top:12px}
 .hw-leg i{display:inline-block; width:9px; height:9px; margin-right:6px}
 .k-sie{background:#F3F1EC}.k-wir{background:#B4914F}
 .hw-months{margin-top:16px}
 .hw-track{height:3px; background:rgba(243,241,236,.18); position:relative}
-.hw-track i{position:absolute; inset:0; background:var(--brass); transform:scaleX(0); transform-origin:left; transition:transform 4s linear}
+.hw-track i{position:absolute; inset:0; background:var(--brass); transform:scaleX(0); transform-origin:left; transition:transform 8s linear}
 .hw.go .hw-track i{transform:scaleX(1)}
 .hw-ticks{display:grid; grid-template-columns:auto auto auto 1fr; gap:10px; font-size:.7rem; color:rgba(243,241,236,.6); margin-top:7px}
 .hw-ticks span:last-child{text-align:right; color:rgba(243,241,236,.5); transition:color .6s}
